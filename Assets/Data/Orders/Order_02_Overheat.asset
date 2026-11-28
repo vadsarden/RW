@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0cdc81ea5884f17a77bbcc3433dbf81, type: 3}
+  m_Name: Order_02_Overheat
+  m_EditorClassIdentifier: Assembly-CSharp::OrderData
+  title: "Заказ № 2 - Серия подъёмов"
+  brief: "Робот должен поднять ящик {kg} кг {lifts} раз подряд, но останавливается раньше. Запусти испытание и посмотри, что происходит."
+  cargoKg: 6
+  lifts: 5
+  ambientC: 24
+  limitC: 80
+  heatPerLift: 16
+  tutorial: 1
+  failHint: ""
+  overheatHint: "Сработала защита от перегрева. Поставь охладитель (используй вид сзади). Текущий нагрев за подъём можно узнать, наведя тестер на руку робота."
+  successMessage: "Заказ № 2 выполнен. Робот сделал {lifts} подъёмов без перегрева."
+  nextScene: "Order03_LoadShift"

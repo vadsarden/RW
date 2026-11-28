@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e24f14e67e856e542b26ee6e26e412b9, type: 3}
+  m_Name: Drive_Good
+  m_EditorClassIdentifier: Assembly-CSharp::DriveData
+  displayName: "\u0418\u0441\u043F\u0440\u0430\u0432\u043D\u044B\u0439 \u043F\u0440\u0438\u0432\u043E\u0434"
+  description: "\u041F\u0440\u0438\u0432\u043E\u0434 \u0440\u0443\u043A\u0438 \u0431\u0435\u0437 \u0438\u0437\u043D\u043E\u0441\u0430."
+  extraWhPerLift: 0
+  extraHeatPerLift: 0

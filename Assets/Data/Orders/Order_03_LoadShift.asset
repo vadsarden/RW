@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0cdc81ea5884f17a77bbcc3433dbf81, type: 3}
+  m_Name: Order_03_LoadShift
+  m_EditorClassIdentifier: Assembly-CSharp::OrderData
+  title: "Заказ № 3 - Грузовая смена"
+  brief: "Подними ящик {kg} кг {lifts} раз на одном заряде. Тепловая защита привода срабатывает на {limit} °C."
+  cargoKg: 15
+  lifts: 5
+  ambientC: 24
+  limitC: 80
+  heatPerLift: 16
+  tutorial: 0
+  failHint: ""
+  overheatHint: ""
+  successMessage: "Заказ № 3 выполнен. Ящик {kg} кг поднят {lifts} раз, остаток заряда {charge} Вт*ч."
+  nextScene: "Order04_LongShift"

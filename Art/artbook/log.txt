@@ -1,0 +1,24 @@
+00:02.688  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\keyart.png'
+00:03.485  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\overview.png'
+00:04.203  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\environment.png'
+00:04.797  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\obj_robot.png'
+00:05.375  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\obj_batteries.png'
+00:05.969  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\obj_station.png'
+00:06.485  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\obj_decor.png'
+00:07.360  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\char_main.png'
+00:07.891  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\char_front.png'
+00:08.438  render           | Saved: 'C:\Users\FOLNI\RobotWorkshop\Art\artbook\char_rear.png'
+RENDERED keyart
+RENDERED overview
+RENDERED environment
+RENDERED obj_robot
+RENDERED obj_batteries
+RENDERED obj_station
+RENDERED obj_decor
+RENDERED char_main
+RENDERED char_front
+RENDERED char_rear
+Info: Saved as "robtail_workshop.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
