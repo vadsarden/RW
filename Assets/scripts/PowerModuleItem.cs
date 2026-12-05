@@ -6,6 +6,7 @@ public class PowerModuleItem : MonoBehaviour
     public bool startsInstalled = false;
 
     [SerializeField] private ServiceCoverToggle cover;
+    [SerializeField] private Outline slotOutline;
 
     public static PowerModuleItem InstalledModule { get; private set; }
 
@@ -15,6 +16,7 @@ public class PowerModuleItem : MonoBehaviour
     public bool IsMeasured { get; set; }
     public bool CanBePickedUp => !isInstalled || (cover != null && cover.IsFullyOpen);
     public bool CanInstall => cover != null && cover.IsFullyOpen && (InstalledModule == null || InstalledModule == this);
+    public Outline SlotOutline => slotOutline;
 
     private void Awake()
     {

@@ -30,8 +30,6 @@
 *.DS_Store
 Thumbs.db
 
-# Plastic SCM (switching away from it)
+# Plastic SCM
 .plastic/
-
-# Backups made during today's session (not part of the project)
-Backups/
+ignore.conf

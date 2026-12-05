@@ -28,7 +28,6 @@ public class RepairOrder : MonoBehaviour
     [SerializeField] private Text cycleText;
     [SerializeField] private StatBar heatBar;
     [SerializeField] private StatBar chargeBar;
-    [SerializeField] private Button viewButton;
     [SerializeField] private Text viewLabel;
     [SerializeField] private Button nextOrderButton;
 
@@ -75,13 +74,12 @@ public class RepairOrder : MonoBehaviour
         orderStatus.text = order.title + "\n" + order.Format(order.brief);
         messageText.text = "Пуск испытания - красная кнопка у робота.";
 
-        if (viewButton != null)
+        if (rearCover != null)
         {
             frontPosition = Camera.main.transform.position;
             frontRotation = Camera.main.transform.rotation;
             frontStopperPosition = dragStopper.position;
             frontStopperRotation = dragStopper.rotation;
-            viewButton.onClick.AddListener(SwitchView);
             ApplyView();
         }
         if (nextOrderButton != null)
@@ -293,9 +291,9 @@ public class RepairOrder : MonoBehaviour
 
     // ---------- Вид сзади ----------
 
-    private void SwitchView()
+    public void SwitchView()
     {
-        if (frontDrag.IsDragging) return;
+        if (rearCover == null || frontDrag.IsDragging) return;
         rearView = !rearView;
         ApplyView();
     }
