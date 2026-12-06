@@ -1,11 +1,10 @@
 using UnityEngine;
-using UnityEngine.UI;
 
-// Тестер на столе: игрок перетаскивает его на деталь или узел робота, показания выводятся на экран.
+// Тестер на столе: игрок перетаскивает его на деталь или узел робота.
+// Результат замера выводится в панель сообщений стенда.
 public class ProbeTool : MonoBehaviour
 {
     [SerializeField] private RepairOrder order;
-    [SerializeField] private Text screen;
 
     private Vector3 restPosition;
     private Quaternion restRotation;
@@ -15,12 +14,11 @@ public class ProbeTool : MonoBehaviour
     {
         restPosition = transform.position;
         restRotation = transform.rotation;
-        screen.text = "Тестер\nПеретащи тестер на деталь или на руку робота.";
     }
 
     public void Measure(Ray ray, bool overUI)
     {
-        screen.text = "Тестер\n" + order.Probe(overUI ? null : VisiblePart(ray));
+        order.ShowProbeResult(overUI ? null : VisiblePart(ray));
         transform.SetPositionAndRotation(restPosition, restRotation);
     }
 

@@ -247,31 +247,36 @@ public class RepairOrder : MonoBehaviour
 
     // ---------- Тестер (вызывает ProbeTool) ----------
 
-    public string Probe(Collider target)
+    // Цифры батареи, охладителя и привода видны в карточке у детали,
+    // поэтому в панель сообщений пишется только замер узла робота.
+    public void ShowProbeResult(Collider target)
     {
-        if (target == null) return "Щуп ни к чему не приложен.";
+        if (target == null)
+        {
+            messageText.text = "Тестер. Щуп ни к чему не приложен.";
+            return;
+        }
         if (target.TryGetComponent(out PowerModuleItem module))
         {
             module.IsMeasured = true;
-            return ProbeBattery(module.data);
+            return;
         }
         if (target.TryGetComponent(out CoolerItem cooler))
         {
             cooler.IsMeasured = true;
-            return $"Охладитель: отвод {cooler.data.coolingPerLift} °C и расход {cooler.data.whPerLift} Вт*ч за подъём.";
+            return;
         }
         if (target.TryGetComponent(out DriveItem drive))
         {
             drive.IsMeasured = true;
-            return $"Привод: потери +{drive.data.extraWhPerLift} Вт*ч и +{drive.data.extraHeatPerLift} °C за подъём.";
+            return;
         }
-        if (target.TryGetComponent(out ProbePoint point)) return ProbeDrive(point);
-        return "Здесь нечего измерять.";
-    }
-
-    private static string ProbeBattery(BatteryData b)
-    {
-        return $"Батарея: заряд {b.capacityWh} Вт*ч.\nРабочий груз {b.minKg}-{b.maxKg} кг.";
+        if (target.TryGetComponent(out ProbePoint point))
+        {
+            messageText.text = "Тестер. " + ProbeDrive(point);
+            return;
+        }
+        messageText.text = "Тестер. Здесь нечего измерять.";
     }
 
     // Привод можно проверить только при рабочей батарее - сначала нужно починить питание.
