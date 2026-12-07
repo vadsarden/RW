@@ -48,6 +48,7 @@ public class RepairOrder : MonoBehaviour
     private Vector3 armStart, boxStart;
     private Vector3 frontPosition, frontStopperPosition;
     private Quaternion frontRotation, frontStopperRotation;
+    private TutorialHints hints;
 
     public bool RearView => rearView;
     private CoolerData Cooling => installedCooler == null ? null : installedCooler.GetComponent<CoolerItem>().data;
@@ -85,11 +86,27 @@ public class RepairOrder : MonoBehaviour
         if (nextOrderButton != null)
             nextOrderButton.onClick.AddListener(() => SceneManager.LoadScene(order.nextScene));
         RefreshReadings();
+        StartTutorial();
+    }
+
+    // Обучение есть только в заказах с флагом tutorial. Заказ с задней крышкой
+    // (охладитель) учит виду сзади, остальные - базовым действиям.
+    private void StartTutorial()
+    {
+        if (!order.tutorial) return;
+        Canvas canvas = orderStatus.GetComponentInParent<Canvas>();
+        if (canvas == null) return;
+        hints = canvas.gameObject.AddComponent<TutorialHints>();
+        hints.Begin(canvas, rearCover != null);
     }
 
     private void Update()
     {
-        if (!running && lastBattery != PowerModuleItem.InstalledModule) RefreshReadings();
+        if (!running && lastBattery != PowerModuleItem.InstalledModule)
+        {
+            RefreshReadings();
+            if (lastBattery != null && hints != null) hints.OnBatteryInstalled();
+        }
         if (running) AdvanceTest();
 
         if (!Mouse.current.leftButton.wasPressedThisFrame || EventSystem.current.IsPointerOverGameObject()) return;
@@ -125,6 +142,7 @@ public class RepairOrder : MonoBehaviour
         running = true;
         elapsed = 0f;
         messageText.text = $"Испытание: груз {order.cargoKg} кг, подъёмов: {order.lifts}.";
+        if (hints != null) hints.OnTestStarted();
     }
 
     // Исход считается сразу по цифрам батареи, охладителя и заказа.
@@ -259,16 +277,19 @@ public class RepairOrder : MonoBehaviour
         if (target.TryGetComponent(out PowerModuleItem module))
         {
             module.IsMeasured = true;
+            if (hints != null) hints.OnPartMeasured();
             return;
         }
         if (target.TryGetComponent(out CoolerItem cooler))
         {
             cooler.IsMeasured = true;
+            if (hints != null) hints.OnPartMeasured();
             return;
         }
         if (target.TryGetComponent(out DriveItem drive))
         {
             drive.IsMeasured = true;
+            if (hints != null) hints.OnPartMeasured();
             return;
         }
         if (target.TryGetComponent(out ProbePoint point))
@@ -301,6 +322,7 @@ public class RepairOrder : MonoBehaviour
         if (rearCover == null || frontDrag.IsDragging) return;
         rearView = !rearView;
         ApplyView();
+        if (rearView && hints != null) hints.OnViewSwitched();
     }
 
     private void ApplyView()
@@ -354,6 +376,7 @@ public class RepairOrder : MonoBehaviour
             if (isCooler) installedCooler = part;
             else installedDrive = part.GetComponent<DriveItem>();
             RefreshReadings();
+            if (isCooler && hints != null) hints.OnCoolerInstalled();
             messageText.text = order.tutorial
                 ? $"{name} установлен. Закрой заднюю крышку и повтори испытание."
                 : $"{name} установлен.";
