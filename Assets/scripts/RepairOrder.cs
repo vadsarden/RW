@@ -195,6 +195,7 @@ public class RepairOrder : MonoBehaviour
                 break;
             case Result.Success:
                 completed = true;
+                GameProgress.CompleteScene(SceneManager.GetActiveScene().name); // прогресс для главного меню
                 messageText.text = order.Format(order.successMessage, chargeWh);
                 if (nextOrderButton != null && order.nextScene != "") nextOrderButton.gameObject.SetActive(true);
                 return;

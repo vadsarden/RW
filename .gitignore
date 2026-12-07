@@ -33,3 +33,8 @@ Thumbs.db
 # Plastic SCM
 .plastic/
 ignore.conf
+
+# RobotWorkshop local
+/[Bb]uilds/
+/Captures/
+*.blend1
