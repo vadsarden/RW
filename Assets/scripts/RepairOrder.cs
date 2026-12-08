@@ -19,7 +19,6 @@ public class RepairOrder : MonoBehaviour
     [SerializeField] private Collider driveSocket;
     [SerializeField] private CoolerItem startCooler;
     [SerializeField] private DriveItem startDrive;
-    [SerializeField] private Transform dragStopper;
     [SerializeField] private ClickDetect frontDrag;
 
     [Header("Интерфейс")]
@@ -46,11 +45,13 @@ public class RepairOrder : MonoBehaviour
     private bool measured; // стенд уже снимал показания с этим набором деталей
     private float elapsed, temperature, chargeWh;
     private Vector3 armStart, boxStart;
-    private Vector3 frontPosition, frontStopperPosition;
-    private Quaternion frontRotation, frontStopperRotation;
+    private Vector3 frontPosition;
+    private Quaternion frontRotation;
     private TutorialHints hints;
 
     public bool RearView => rearView;
+    public Vector3 ViewPivot => robot != null ? robot.position : Vector3.zero;
+    public Quaternion ViewTurn => rearView ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
     private CoolerData Cooling => installedCooler == null ? null : installedCooler.GetComponent<CoolerItem>().data;
     private DriveData Drive => installedDrive == null ? null : installedDrive.data;
     private float WhPerLift => battery.driveWh + (Cooling == null ? 0 : Cooling.whPerLift) + (Drive == null ? 0 : Drive.extraWhPerLift);
@@ -79,8 +80,6 @@ public class RepairOrder : MonoBehaviour
         {
             frontPosition = Camera.main.transform.position;
             frontRotation = Camera.main.transform.rotation;
-            frontStopperPosition = dragStopper.position;
-            frontStopperRotation = dragStopper.rotation;
             ApplyView();
         }
         if (nextOrderButton != null)
@@ -329,7 +328,6 @@ public class RepairOrder : MonoBehaviour
     {
         Quaternion turn = rearView ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
         Camera.main.transform.SetPositionAndRotation(robot.position + turn * (frontPosition - robot.position), turn * frontRotation);
-        dragStopper.SetPositionAndRotation(robot.position + turn * (frontStopperPosition - robot.position), turn * frontStopperRotation);
         rearCover.GetComponent<Collider>().enabled = rearView;
         cover.GetComponent<Collider>().enabled = !rearView;
         viewLabel.text = rearView ? "Вид спереди" : "Вид сзади";

@@ -1293,9 +1293,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6003ca5da17c00f48bc8f9716fc946e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickDetect
-  StopperLayer:
-    serializedVersion: 2
-    m_Bits: 128
   ModuleLayer:
     serializedVersion: 2
     m_Bits: 1280
@@ -1303,6 +1300,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1536
   repairOrder: {fileID: 1244826908}
+  dragDepth: -1
+  dragMin: {x: -2.3, y: 0.05}
+  dragMax: {x: 2.3, y: 2.95}
+  tableTopY: 0.15
+  tableMargin: 0.01
 --- !u!1 &369936572
 GameObject:
   m_ObjectHideFlags: 0
@@ -2969,7 +2971,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1732741691406004747, guid: f07483e0bd9ffc644a64457a6cdc461e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.5
+      value: 3.117
       objectReference: {fileID: 0}
     - target: {fileID: 1732741691406004747, guid: f07483e0bd9ffc644a64457a6cdc461e, type: 3}
       propertyPath: m_LocalPosition.z
